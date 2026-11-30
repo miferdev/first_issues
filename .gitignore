@@ -7,6 +7,13 @@
 *.p12
 *.jks
 
+# --- Documentación personal (solo local, no se versiona) ---
+# Los Markdown son material de trabajo, no output del proyecto.
+# El README es la cara pública del repo y sí se versiona.
+docs/
+*.md
+!README.md
+
 # --- Java / Maven ---
 target/
 build/
