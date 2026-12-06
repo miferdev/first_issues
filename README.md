@@ -23,7 +23,6 @@ first_issues/
 ├── backend/     # Spring Boot (Maven)
 ├── frontend/    # Angular (npm)
 ├── docs/        # Requisitos, backlog y convenciones
-├── postman/     # Colección de peticiones versionada
 └── docker-compose.yml
 ```
 
