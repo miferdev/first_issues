@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: firstissues
+
+  datasource:
+    # Credenciales de desarrollo local: el contenedor escucha solo en 127.0.0.1
+    # y el volumen es desechable. En produccion se sobreescriben con las
+    # variables SPRING_DATASOURCE_URL, _USERNAME y _PASSWORD.
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/firstissues}
+    username: ${SPRING_DATASOURCE_USERNAME:firstissues}
+    password: ${SPRING_DATASOURCE_PASSWORD:firstissues}
+
+  jpa:
+    hibernate:
+      # Flyway es el unico dueno del esquema. JPA solo verifica que las
+      # entidades coincidan con las tablas existentes.
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Solo estos dos. Nunca exponer env, heapdump, loggers ni shutdown.
+        include: "health,info"
+  endpoint:
+    health:
+      show-details: never

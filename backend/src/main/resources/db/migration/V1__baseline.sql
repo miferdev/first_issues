@@ -1,0 +1,8 @@
+-- Migracion base (T-01).
+--
+-- Su unico proposito es verificar que Flyway corre, conecta a PostgreSQL y
+-- crea su tabla de control (flyway_schema_history). No crea tablas de negocio.
+--
+-- Las tablas reales llegan en:
+--   T-04 -> users
+--   T-05 -> tracked_issues

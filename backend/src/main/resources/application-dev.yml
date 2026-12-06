@@ -1,0 +1,13 @@
+# Perfil de desarrollo: diagnostico completo habilitado.
+# Se activa en la run configuration de IntelliJ con -Dspring.profiles.active=dev
+# o desde la terminal con: ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+#
+# En produccion este archivo no se activa y application.yml deja solo health e info.
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+  endpoint:
+    health:
+      show-details: always
